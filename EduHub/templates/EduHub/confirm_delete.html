@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Confirmation | EduHub{% endblock %}
+{% block active_section %}Delete{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-lg mt-10">
+  <div class="rounded-xl bg-white p-6 shadow-sm border border-slate-200">
+    <div class="flex items-center gap-x-4 mb-4">
+      <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-rose-50 border border-rose-100">
+        <svg class="h-6 w-6 text-rose-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold leading-6 text-slate-900">Delete Confirmation</h3>
+        <p class="text-xs text-slate-500">This action is permanent and cannot be undone.</p>
+      </div>
+    </div>
+
+    <div class="text-sm text-slate-600 mb-6">
+      Are you sure you want to delete <span class="font-semibold text-slate-900">"{{ object }}"</span>? Any related records (e.g. subjects, results, enrollments) linked to this record might also be deleted or modified.
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="flex items-center justify-end gap-x-3 border-t border-slate-100 pt-4">
+        <button type="button" onclick="history.back()" class="rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition">
+          Cancel
+        </button>
+        <button type="submit" class="rounded-lg bg-rose-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-rose-500 shadow-sm transition">
+          Yes, Delete Record
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

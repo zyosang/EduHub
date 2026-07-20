@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block active_section %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="bg-indigo-500 text-white p-6 rounded-xl shadow">
+        <h2 class="text-2xl font-bold">Welcome to EduHub 🎓</h2>
+        <p class="mt-1 text-indigo-100">System is live and connected successfully!</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Students</p>
+            <h3 class="text-3xl font-extrabold text-slate-800 mt-2">{{ total_students }}</h3>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Courses</p>
+            <h3 class="text-3xl font-extrabold text-slate-800 mt-2">{{ total_courses }}</h3>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Faculty</p>
+            <h3 class="text-3xl font-extrabold text-slate-800 mt-2">{{ total_faculty }}</h3>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Enrollments</p>
+            <h3 class="text-3xl font-extrabold text-slate-800 mt-2">{{ total_enrollments }}</h3>
+        </div>
+    </div>
+</div>
+{% endblock %}

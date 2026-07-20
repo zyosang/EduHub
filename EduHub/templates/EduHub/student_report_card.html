@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Report Card | {{ student.first_name }} {{ student.last_name }}{% endblock %}
+{% block active_section %}Academic Report Card{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-4xl space-y-6">
+  <!-- Actions bar, hidden during print -->
+  <div class="flex items-center justify-between print:hidden">
+    <a href="{% url 'student-detail' student.pk %}" class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Back to Profile
+    </a>
+    <button onclick="window.print()" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition flex items-center gap-1.5">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+      </svg>
+      Print Transcript
+    </button>
+  </div>
+
+  <!-- Printable Transcript Container -->
+  <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 print:shadow-none print:border-none print:p-0" id="report-card-pdf">
+    <!-- School Header -->
+    <div class="border-b-4 border-slate-900 pb-6 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
+      <div class="flex items-center justify-center sm:justify-start gap-4">
+        <div class="h-14 w-14 bg-slate-900 text-white rounded-xl flex items-center justify-center font-black text-2xl tracking-tighter shadow-md">
+          EH
+        </div>
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">EDUHUB UNIVERSITY</h2>
+          <p class="text-xs font-bold text-slate-500 tracking-widest uppercase">Office of the Registrar & Academic Affairs</p>
+        </div>
+      </div>
+      <div class="mt-4 sm:mt-0 text-center sm:text-right">
+        <h1 class="text-lg font-black text-slate-900 tracking-tight uppercase">Academic Report Card</h1>
+        <p class="text-xs text-slate-500 font-medium">Generated on July 20, 2026</p>
+      </div>
+    </div>
+
+    <!-- Student Metadata -->
+    <div class="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-5 grid grid-cols-1 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-x-6">
+      <div>
+        <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Student Name</span>
+        <span class="text-sm font-bold text-slate-800">{{ student.first_name }} {{ student.last_name }}</span>
+      </div>
+      <div>
+        <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Roll Number</span>
+        <span class="text-sm font-bold text-indigo-600 tracking-wider">{{ student.roll_number }}</span>
+      </div>
+      <div>
+        <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Email Address</span>
+        <span class="text-sm font-medium text-slate-600">{{ student.email }}</span>
+      </div>
+      <div>
+        <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Contact Phone</span>
+        <span class="text-sm font-medium text-slate-600">{{ student.phone }}</span>
+      </div>
+    </div>
+
+    <!-- Key Metrics Cards -->
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col justify-between">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Exams Taken</span>
+        <span class="text-2xl font-black text-slate-900 mt-2">{{ total_exams }}</span>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col justify-between">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Marks</span>
+        <span class="text-2xl font-black text-slate-900 mt-2">{{ total_obtained }} / {{ total_max }}</span>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col justify-between">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Overall Percentage</span>
+        <span class="text-2xl font-black text-indigo-600 mt-2">{{ overall_percentage }}%</span>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col justify-between">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Cumulative Grade</span>
+        <span class="mt-2">
+          {% if overall_grade == 'A+' or overall_grade == 'A' %}
+            <span class="inline-flex items-center rounded-lg bg-green-50 px-3 py-1 text-sm font-black text-green-700 ring-1 ring-inset ring-green-600/20">{{ overall_grade }}</span>
+          {% elif overall_grade == 'B' or overall_grade == 'C' %}
+            <span class="inline-flex items-center rounded-lg bg-indigo-50 px-3 py-1 text-sm font-black text-indigo-700 ring-1 ring-inset ring-indigo-700/10">{{ overall_grade }}</span>
+          {% elif overall_grade == 'D' %}
+            <span class="inline-flex items-center rounded-lg bg-amber-50 px-3 py-1 text-sm font-black text-amber-700 ring-1 ring-inset ring-amber-700/10">{{ overall_grade }}</span>
+          {% elif overall_grade == 'N/A' %}
+            <span class="inline-flex items-center rounded-lg bg-slate-50 px-3 py-1 text-sm font-black text-slate-500 ring-1 ring-inset ring-slate-700/10">{{ overall_grade }}</span>
+          {% else %}
+            <span class="inline-flex items-center rounded-lg bg-rose-50 px-3 py-1 text-sm font-black text-rose-700 ring-1 ring-inset ring-rose-700/10">{{ overall_grade }}</span>
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    <!-- Subject Breakdown Section -->
+    <div class="mt-8">
+      <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">Subject Breakdown</h3>
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="min-w-full divide-y divide-slate-200">
+          <thead>
+            <tr class="bg-slate-50">
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Subject Code</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Subject Title</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Exams Taken</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Marks (Obtained/Total)</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Average</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Subject Grade</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            {% for subj, stats in subject_summary.items %}
+            <tr>
+              <td class="whitespace-nowrap px-6 py-4 text-sm font-bold text-slate-900">{{ subj.code }}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">{{ subj.title }}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">{{ stats.exams_count }}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">{{ stats.obtained }} / {{ stats.max }}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-slate-800">{{ stats.percentage }}%</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm">
+                <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold {% if stats.grade == 'F' %}bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-700/10{% else %}bg-slate-100 text-slate-800{% endif %}">
+                  {{ stats.grade }}
+                </span>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="px-6 py-6 text-sm text-center text-slate-400">No subject statistics available.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Detailed Exam Log Section -->
+    <div class="mt-8">
+      <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">Detailed Exam Logs</h3>
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="min-w-full divide-y divide-slate-200">
+          <thead>
+            <tr class="bg-slate-50">
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Date</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Subject</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Exam Title</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Score</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Percentage</th>
+              <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Grade</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            {% for result in results %}
+            <tr>
+              <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">{{ result.exam.exam_date|date:"M d, Y" }}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">{{ result.exam.subject.code }} - {{ result.exam.subject.title }}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-slate-800">{{ result.exam.title }}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">{{ result.marks_obtained }} / {{ result.exam.total_marks }}</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">{{ result.percentage }}%</td>
+              <td class="whitespace-nowrap px-6 py-4 text-sm">
+                <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold {% if result.grade == 'F' %}bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-700/10{% else %}bg-slate-100 text-slate-800{% endif %}">
+                  {{ result.grade }}
+                </span>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="px-6 py-6 text-sm text-center text-slate-400">No exam results recorded.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Signature Footer, visible during print -->
+    <div class="hidden print:block mt-16 border-t border-slate-200 pt-10">
+      <div class="flex justify-between items-center px-12">
+        <div class="text-center">
+          <div class="h-10 w-40 border-b border-slate-400"></div>
+          <span class="block text-xs font-bold text-slate-500 uppercase mt-2">Registrar Signature</span>
+        </div>
+        <div class="text-center">
+          <div class="h-10 w-40 border-b border-slate-400"></div>
+          <span class="block text-xs font-bold text-slate-500 uppercase mt-2">Dean of Academic Affairs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

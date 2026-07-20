@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduHub{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="h-full flex overflow-hidden bg-slate-50">
+    <!-- Static sidebar for desktop -->
+    <div
+        class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-slate-900 text-slate-300 border-r border-slate-800">
+        <!-- Logo / Brand Section -->
+        <div class="flex h-16 shrink-0 items-center px-6 bg-slate-950 border-b border-slate-800">
+            <span class="text-xl font-bold text-white tracking-wider">🎓 EduHub Portal</span>
+        </div>
+
+        <!-- Navigation links -->
+        <nav class="flex-1 overflow-y-auto px-4 py-6 space-y-1.5 text-sm font-medium">
+            <a href="{% url 'dashboard' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition duration-150">
+                <span>📊</span> Dashboard
+            </a>
+            <a href="{% url 'student-list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition duration-150">
+                <span>👨‍🎓</span> Students
+            </a>
+            <a href="{% url 'faculty-list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition duration-150">
+                <span>👩‍🏫</span> Faculty
+            </a>
+            <a href="{% url 'course-list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition duration-150">
+                <span>📚</span> Courses
+            </a>
+            <a href="{% url 'subject-list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition duration-150">
+                <span>📖</span> Subjects
+            </a>
+            <a href="{% url 'enrollment-list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition duration-150">
+                <span>📝</span> Enrollments
+            </a>
+            <a href="{% url 'exam-list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition duration-150">
+                <span>📋</span> Exams
+            </a>
+            <a href="{% url 'result-list' %}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition duration-150">
+                <span>🏆</span> Results
+            </a>
+        </nav>
+
+        <!-- Version Footer -->
+        <div class="p-4 border-t border-slate-800 text-xs text-slate-500 text-center bg-slate-950">
+            EduHub Admin Portal v1.0
+        </div>
+    </div>
+
+    <!-- Main workspace wrapper -->
+    <div class="flex flex-col flex-1 md:pl-64 h-full overflow-hidden">
+        <!-- Top header -->
+        <header
+            class="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-6 shadow-sm">
+            <div class="flex items-center gap-x-2">
+                <span class="text-sm font-semibold text-slate-800">
+                    {% block header_title %}EduHub{% endblock %}
+                </span>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <div class="flex items-center gap-x-2">
+                    <div
+                        class="h-8 w-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">
+                        AD
+                    </div>
+                    <span class="text-sm font-semibold text-slate-700">Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto bg-slate-50 p-6">
+            <!-- Django Messages -->
+            {% if messages %}
+            <div class="mb-6 space-y-2">
+                {% for message in messages %}
+                <div
+                    class="p-4 rounded-lg text-sm border font-medium {% if message.tags == 'error' %}bg-rose-50 text-rose-700 border-rose-200{% elif message.tags == 'warning' %}bg-amber-50 text-amber-700 border-amber-200{% else %}bg-emerald-50 text-emerald-700 border-emerald-200{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Page content -->
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+</body>
+
+</html>
