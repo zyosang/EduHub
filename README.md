@@ -5,29 +5,25 @@ EduHub is a clean, production-ready, full-stack Django application designed to s
 ## Application Screenshots
 
 ### Dashboard
-![Dashboard Overview](screenshots/dashboard.jpg)
-
+![Dashboard Overview](./screenshots/dashboard.JPG)
 ### Examination & Results Module
-![Create Examination](screenshots/exam.jpg)
-
+![Create Examination](./screenshots/exam.JPG)
 ### Result
-![Result](screenshots/result.jpg)
+![Result](./screenshots/result.JPG)
 ### Faculty
-![Faculty](screenshots/Faculty.jpg)
+![Faculty](./screenshots/faculty.JPG)
 ### Students
-![Students](screenshots/Students.jpg)
+![Students](./screenshots/students.JPG)
 ### Subjects
-![Subjects](screenshots/Subjects.jpg)
-
+![Subjects](./screenshots/subjects.JPG)
 ### Enrollments
-![Enrollments](screenshots/Enrollments.jpg)
+![Enrollments](./screenshots/enrollments.JPG)
 ### Courses
-![Courses](screenshots/Courses.jpg)
+![Courses](./screenshots/courses.JPG)
 ### Backend
-![Backend](screenshots/Backend.jpg)
-
+![Backend](./screenshots/backend.JPG)
 ### runserver
-![runserver](screenshots/runserver.jpg)
+![runserver](./screenshots/runserver.JPG)
 
 
 ## Features
