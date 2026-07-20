@@ -2,6 +2,34 @@
 
 EduHub is a clean, production-ready, full-stack Django application designed to serve as a minimal, professional administrative dashboard for educational institutions.
 
+## Application Screenshots
+
+### Dashboard
+![Dashboard Overview](screenshots/dashboard.jpg)
+
+### Examination & Results Module
+![Create Examination](screenshots/exam.jpg)
+
+### Result
+![Result](screenshots/result.jpg)
+### Faculty
+![Faculty](screenshots/Faculty.jpg)
+### Students
+![Students](screenshots/Students.jpg)
+### Subjects
+![Subjects](screenshots/Subjects.jpg)
+
+### Enrollments
+![Enrollments](screenshots/Enrollments.jpg)
+### Courses
+![Courses](screenshots/Courses.jpg)
+### Backend
+![Backend](screenshots/Backend.jpg)
+
+### runserver
+![runserver](screenshots/runserver.jpg)
+
+
 ## Features
 
 - Dynamic Database Fallback Strategy: Production-ready PostgreSQL connection setup that automatically falls back to SQLite3 if PostgreSQL is unavailable.
